@@ -1,0 +1,8 @@
+.git
+.venv
+.venv-forecast
+.pytest_cache
+work
+**/__pycache__
+**/.DS_Store
+**/*.egg-info

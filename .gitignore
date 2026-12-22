@@ -171,3 +171,11 @@ create_forecast_basic/current/Monitoring/README.md
 
 # פרמטרים של הריצה האחרונה של main (מקומי לכל מחשב) - להרצה ידנית של מחברות מהשרשרת
 create_forecast_basic/last_run_params.json
+
+.DS_Store
+**/.DS_Store
+
+.venv-forecast/
+.pytest_cache/
+*.egg-info/
+src/*.egg-info/

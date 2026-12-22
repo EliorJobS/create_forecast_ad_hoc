@@ -1,5 +1,7 @@
-pywin32==307 
+# Windows-only (not used in Python sources; safe to skip on macOS/Linux)
+pywin32==307; sys_platform == "win32"
 pyyaml
+# On macOS: brew install gdal, then GDAL_CONFIG=$(brew --prefix gdal)/bin/gdal-config pip install -r requirements.txt
 fiona
 geopandas
 ipykernel
