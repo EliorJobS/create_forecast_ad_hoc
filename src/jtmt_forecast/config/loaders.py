@@ -11,6 +11,7 @@ import yaml
 
 from jtmt_forecast.config.models import JobConfig, default_file_date
 from jtmt_forecast.jobs.status import ConfigError
+from jtmt_forecast.reference.catalog import DEFAULT_REFERENCE_DATASET_VERSION
 
 
 def _repo_root() -> Path:
@@ -56,7 +57,9 @@ def job_config_from_mapping(data: dict[str, Any], repo_root: Path | None = None)
         new_taz_made=data.get("new_taz_made", 0),
         kollim_factor=data.get("kollim_factor", 0),
         file_date=file_date,
-        reference_dataset_version=str(data.get("reference_dataset_version", "722d2c0")),
+        reference_dataset_version=str(
+            data.get("reference_dataset_version", DEFAULT_REFERENCE_DATASET_VERSION)
+        ),
         client_data_folder=Path(data["client_data_folder"]),
         output_root=Path(data.get("output_root") or data["client_data_folder"]),
         work_root=Path(data.get("work_root") or (repo_root / "work")),
@@ -89,7 +92,7 @@ def load_job_config(
         data.setdefault("output_root", excel["client_data_folder"])
         data.setdefault("work_root", str(repo_root / "work"))
         data.setdefault("reference_root", str(repo_root))
-        data.setdefault("reference_dataset_version", "722d2c0")
+        data.setdefault("reference_dataset_version", DEFAULT_REFERENCE_DATASET_VERSION)
         data.setdefault("file_date", default_file_date())
     if job_spec:
         data.update(_read_mapping(Path(job_spec)))

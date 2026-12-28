@@ -9,6 +9,7 @@ from typing import Any, Literal
 
 from jtmt_forecast.jobs.status import ConfigError
 from jtmt_forecast.jobs.workspace import paths_overlap, resolved_attempt_root, validate_attempt_identity
+from jtmt_forecast.reference.catalog import normalize_reference_dataset_version
 
 Workflow = Literal["adhoc", "baseline", "potential", "adhoc_with_optional_steps"]
 ALLOWED_YEARS = (2030, 2040, 2050)
@@ -63,6 +64,9 @@ class JobConfig:
             raise ConfigError("file_date is required")
         if not self.reference_dataset_version:
             raise ConfigError("reference_dataset_version is required")
+        self.reference_dataset_version = normalize_reference_dataset_version(
+            self.reference_dataset_version
+        )
         self.index_with_poten = _as_int_flag(self.index_with_poten, "index_with_poten")
         self.new_taz_made = _as_int_flag(self.new_taz_made, "new_taz_made")
         self.target_year = int(self.target_year)

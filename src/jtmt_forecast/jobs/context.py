@@ -33,6 +33,19 @@ class JobContext:
     def shp_dir(self) -> Path:
         return self.reference_tabels / "shp"
 
+    def reference_metadata(self) -> dict[str, str]:
+        metadata = {
+            "reference_dataset_version": self.config.reference_dataset_version,
+        }
+        workflow = self.config.workflow
+        if workflow in {"adhoc", "adhoc_with_optional_steps"}:
+            year = int(self.config.target_year)
+            metadata["puma_spatial_layer"] = str(self.catalog.path("adhoc.poly_pumas"))
+            metadata["puma_template"] = str(self.catalog.path(f"adhoc.puma_{year}"))
+        elif workflow == "baseline":
+            metadata["puma_spatial_layer"] = str(self.catalog.path("baseline.poly_pumas"))
+        return metadata
+
     def write_status(self, status: str, **payload) -> None:
         self.status = status
         record = {
@@ -40,6 +53,7 @@ class JobContext:
             "attempt_id": self.config.attempt_id,
             "status": status,
             **payload,
+            **self.reference_metadata(),
         }
         path = self.workspace.logs / "status.json"
         path.write_text(json.dumps(record, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -65,4 +79,10 @@ def create_context(config: JobConfig) -> JobContext:
     workspace = create_workspace(config.work_root, config.job_id, config.attempt_id)
     logger = build_logger(workspace.logs / "job.log", config.job_id)
     catalog = ReferenceCatalog.from_root(config.reference_root, config.reference_dataset_version)
-    return JobContext(config=config, workspace=workspace, catalog=catalog, logger=logger)
+    ctx = JobContext(config=config, workspace=workspace, catalog=catalog, logger=logger)
+    metadata = ctx.reference_metadata()
+    logger.info(
+        "reference_datasets %s",
+        json.dumps(metadata, ensure_ascii=False),
+    )
+    return ctx

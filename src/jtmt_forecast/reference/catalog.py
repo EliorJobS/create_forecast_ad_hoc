@@ -1,14 +1,34 @@
-"""Versioned map of live reference datasets from the 722d2c0 trees."""
+"""Map of live reference datasets, with PUMA paths bound to a dataset version."""
 
 from __future__ import annotations
 
 import hashlib
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 
-from jtmt_forecast.jobs.status import InputValidationError
+from jtmt_forecast.jobs.status import ConfigError, InputValidationError
 
 SHAPEFILE_SIDECARS = (".shp", ".shx", ".dbf", ".prj")
+
+DEFAULT_REFERENCE_DATASET_VERSION = "d8cb16d"
+KNOWN_REFERENCE_DATASET_VERSIONS = ("722d2c0", "d8cb16d")
+
+# Only the upstream PUMA files that changed between these versions are remapped.
+# An older identifier must not silently resolve to the newer files.
+VERSIONED_DATASET_PATHS: dict[str, dict[str, str]] = {
+    "722d2c0": {
+        "adhoc.poly_pumas": "background_files/poly_pumas_v1.shp",
+        "adhoc.puma_2030": "background_files/puma2030_fixed.csv",
+        "adhoc.puma_2040": "background_files/puma2040_fixed.csv",
+        "adhoc.puma_2050": "background_files/puma2050_fixed.csv",
+    },
+    "d8cb16d": {
+        "adhoc.poly_pumas": "background_files/poly_pumas.shp",
+        "adhoc.puma_2030": "background_files/puma2030_261224.csv",
+        "adhoc.puma_2040": "background_files/puma2040_261224.csv",
+        "adhoc.puma_2050": "background_files/puma2050_261224.csv",
+    },
+}
 
 
 @dataclass(frozen=True)
@@ -30,7 +50,15 @@ LIVE_DATASETS: tuple[DatasetRef, ...] = (
         "background_files/poly_pumas_v1.shp",
         "shapefile",
         ("adhoc",),
-        notes="Ad-hoc PUMA layer. Distinct from baseline poly_pumas.shp.",
+        notes="Retained 722d2c0 ad-hoc PUMA layer. Runtime uses adhoc.poly_pumas for the declared version.",
+        divergent_from="baseline.poly_pumas",
+    ),
+    DatasetRef(
+        "adhoc.poly_pumas",
+        "background_files/poly_pumas.shp",
+        "shapefile",
+        ("adhoc",),
+        notes="Ad-hoc PUMA layer for d8cb16d. Version 722d2c0 remaps this key to poly_pumas_v1.shp.",
         divergent_from="baseline.poly_pumas",
     ),
     DatasetRef("adhoc.in_jeru", "background_files/in_jeru.shp", "shapefile", ("adhoc",)),
@@ -69,16 +97,37 @@ LIVE_DATASETS: tuple[DatasetRef, ...] = (
     DatasetRef("adhoc.base_2030", "background_files/BaseProjections2030_241029_jtmt.csv", "csv", ("adhoc",)),
     DatasetRef("adhoc.base_2040", "background_files/BaseProjections2040_241029_jtmt.csv", "csv", ("adhoc",)),
     DatasetRef("adhoc.base_2050", "background_files/BaseProjections2050_241029_jtmt.csv", "csv", ("adhoc",)),
-    DatasetRef("adhoc.puma_2030", "background_files/puma2030_fixed.csv", "csv", ("adhoc",)),
-    DatasetRef("adhoc.puma_2040", "background_files/puma2040_fixed.csv", "csv", ("adhoc",)),
-    DatasetRef("adhoc.puma_2050", "background_files/puma2050_fixed.csv", "csv", ("adhoc",)),
+    DatasetRef(
+        "adhoc.puma_2030",
+        "background_files/puma2030_261224.csv",
+        "csv",
+        ("adhoc",),
+        notes="d8cb16d template. Version 722d2c0 remaps this key to puma2030_fixed.csv.",
+    ),
+    DatasetRef(
+        "adhoc.puma_2040",
+        "background_files/puma2040_261224.csv",
+        "csv",
+        ("adhoc",),
+        notes="d8cb16d template. Version 722d2c0 remaps this key to puma2040_fixed.csv.",
+    ),
+    DatasetRef(
+        "adhoc.puma_2050",
+        "background_files/puma2050_261224.csv",
+        "csv",
+        ("adhoc",),
+        notes="d8cb16d template. Version 722d2c0 remaps this key to puma2050_fixed.csv.",
+    ),
+    DatasetRef("adhoc.puma_2030_fixed", "background_files/puma2030_fixed.csv", "csv", ("adhoc",)),
+    DatasetRef("adhoc.puma_2040_fixed", "background_files/puma2040_fixed.csv", "csv", ("adhoc",)),
+    DatasetRef("adhoc.puma_2050_fixed", "background_files/puma2050_fixed.csv", "csv", ("adhoc",)),
     DatasetRef(
         "baseline.poly_pumas",
         "create_forecast_basic/background_files/poly_pumas.shp",
         "shapefile",
         ("baseline",),
-        notes="Baseline export PUMA layer. Distinct from ad-hoc poly_pumas_v1.shp.",
-        divergent_from="adhoc.poly_pumas_v1",
+        notes="Baseline export PUMA layer. Unchanged by the d8cb16d ad-hoc PUMA update.",
+        divergent_from="adhoc.poly_pumas",
     ),
     DatasetRef(
         "baseline.age_des_types",
@@ -316,6 +365,16 @@ LIVE_DATASETS: tuple[DatasetRef, ...] = (
 )
 
 
+def normalize_reference_dataset_version(version: str) -> str:
+    value = str(version).strip()
+    if value not in KNOWN_REFERENCE_DATASET_VERSIONS:
+        raise ConfigError(
+            "reference_dataset_version must be one of "
+            f"{KNOWN_REFERENCE_DATASET_VERSIONS}, got {version!r}"
+        )
+    return value
+
+
 def _checksum(path: Path) -> str | None:
     if not path.exists() or path.is_dir():
         return None
@@ -342,8 +401,12 @@ class ReferenceCatalog:
 
     @classmethod
     def from_root(cls, root: str | Path, version: str) -> "ReferenceCatalog":
+        version = normalize_reference_dataset_version(version)
         root = Path(root)
-        return cls(version=version, root=root, datasets={item.key: item for item in LIVE_DATASETS})
+        datasets = {item.key: item for item in LIVE_DATASETS}
+        for key, relative_path in VERSIONED_DATASET_PATHS[version].items():
+            datasets[key] = replace(datasets[key], relative_path=relative_path)
+        return cls(version=version, root=root, datasets=datasets)
 
     def path(self, key: str) -> Path:
         if key not in self.datasets:
@@ -359,7 +422,8 @@ class ReferenceCatalog:
 
     def inventory(self) -> list[dict]:
         rows = []
-        for ref in LIVE_DATASETS:
+        for item in LIVE_DATASETS:
+            ref = self.datasets[item.key]
             path = self.root / ref.relative_path
             rows.append(
                 {

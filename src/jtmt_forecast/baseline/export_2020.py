@@ -1,4 +1,4 @@
-"""2020 export. Uses baseline poly_pumas.shp, not ad-hoc poly_pumas_v1.shp."""
+"""2020 export. Uses baseline poly_pumas.shp, not the ad-hoc PUMA layer."""
 
 from __future__ import annotations
 

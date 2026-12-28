@@ -11,8 +11,10 @@ def test_base_projections_schema(repo_root):
 
 
 def test_puma_template_has_taz(repo_root):
-    df = pd.read_csv(repo_root / "background_files" / "puma2040_fixed.csv")
+    df = pd.read_csv(repo_root / "background_files" / "puma2040_261224.csv")
     assert "TAZ" in df.columns
+    legacy = pd.read_csv(repo_root / "background_files" / "puma2040_fixed.csv")
+    assert "TAZ" in legacy.columns
 
 
 def test_cli_help():

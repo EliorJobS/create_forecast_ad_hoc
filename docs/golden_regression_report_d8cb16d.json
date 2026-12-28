@@ -1,0 +1,430 @@
+{
+  "oracle": "d8cb16d",
+  "reference_dataset_version": "d8cb16d",
+  "scenarios": {
+    "givat_ram": {
+      "all_match": true,
+      "artifacts": {
+        "scenario_csv": {
+          "match": true,
+          "legacy": "/tmp/jtmt_d8_sync/legacy/givat_ram/261227_project_scenario2040_V4_givaat_ram.csv",
+          "refactored": "/tmp/jtmt_d8_sync/refactored/givat_ram/261227_project_scenario2040_V4_givaat_ram.csv",
+          "legacy_pass_count": null,
+          "refactored_pass_count": null,
+          "check_count": null
+        },
+        "puma_csv": {
+          "match": true,
+          "legacy": "/tmp/jtmt_d8_sync/legacy/givat_ram/261227_puma2040_V4\u05b9_givaat_ram.csv",
+          "refactored": "/tmp/jtmt_d8_sync/refactored/givat_ram/261227_puma2040_V4\u05b9_givaat_ram.csv",
+          "legacy_pass_count": null,
+          "refactored_pass_count": null,
+          "check_count": null
+        },
+        "approval": {
+          "match": true,
+          "legacy": "/tmp/jtmt_d8_sync/legacy/givat_ram/For_approval/forecast_givaat_ram_2040_for_approval_261227.xlsx",
+          "refactored": "/tmp/jtmt_d8_sync/refactored/givat_ram/For_approval/forecast_givaat_ram_2040_for_approval_261227.xlsx",
+          "legacy_pass_count": null,
+          "refactored_pass_count": null,
+          "check_count": null
+        },
+        "summary": {
+          "match": true,
+          "legacy": "/tmp/jtmt_d8_sync/legacy/givat_ram/For_approval/forecast_givaat_ram_2040_for_approval_261227_summary.txt",
+          "refactored": "/tmp/jtmt_d8_sync/refactored/givat_ram/For_approval/forecast_givaat_ram_2040_for_approval_261227_summary.txt",
+          "legacy_pass_count": null,
+          "refactored_pass_count": null,
+          "check_count": null
+        },
+        "baseline_2020": {
+          "match": true,
+          "legacy": "/tmp/jtmt_d8_sync/legacy/givat_ram/For_approval/Reference_tabels/2020_jtmt_forcast_full_261227_with_taz_changes.xlsx",
+          "refactored": "/tmp/jtmt_d8_sync/refactored/givat_ram/For_approval/Reference_tabels/2020_jtmt_forcast_full_261227_with_taz_changes.xlsx",
+          "legacy_pass_count": null,
+          "refactored_pass_count": null,
+          "check_count": null
+        },
+        "checks": {
+          "match": true,
+          "legacy": "/tmp/jtmt_d8_sync/legacy/givat_ram/For_approval/261227_checks_report2040_V4_givaat_ram.xlsx",
+          "refactored": "/tmp/jtmt_d8_sync/refactored/givat_ram/For_approval/261227_checks_report2040_V4_givaat_ram.xlsx",
+          "legacy_pass_count": 17,
+          "refactored_pass_count": 17,
+          "check_count": 17
+        }
+      }
+    },
+    "givat_ram_cbs": {
+      "all_match": true,
+      "artifacts": {
+        "scenario_csv": {
+          "match": true,
+          "legacy": "/tmp/jtmt_d8_sync/legacy/givat_ram_cbs/261227_project_scenario2040_V4_givaat_ram.csv",
+          "refactored": "/tmp/jtmt_d8_sync/refactored/givat_ram_cbs/261227_project_scenario2040_V4_givaat_ram.csv",
+          "legacy_pass_count": null,
+          "refactored_pass_count": null,
+          "check_count": null
+        },
+        "puma_csv": {
+          "match": true,
+          "legacy": "/tmp/jtmt_d8_sync/legacy/givat_ram_cbs/261227_puma2040_V4\u05b9_givaat_ram.csv",
+          "refactored": "/tmp/jtmt_d8_sync/refactored/givat_ram_cbs/261227_puma2040_V4\u05b9_givaat_ram.csv",
+          "legacy_pass_count": null,
+          "refactored_pass_count": null,
+          "check_count": null
+        },
+        "approval": {
+          "match": true,
+          "legacy": "/tmp/jtmt_d8_sync/legacy/givat_ram_cbs/For_approval/forecast_givaat_ram_2040_for_approval_261227.xlsx",
+          "refactored": "/tmp/jtmt_d8_sync/refactored/givat_ram_cbs/For_approval/forecast_givaat_ram_2040_for_approval_261227.xlsx",
+          "legacy_pass_count": null,
+          "refactored_pass_count": null,
+          "check_count": null
+        },
+        "summary": {
+          "match": true,
+          "legacy": "/tmp/jtmt_d8_sync/legacy/givat_ram_cbs/For_approval/forecast_givaat_ram_2040_for_approval_261227_summary.txt",
+          "refactored": "/tmp/jtmt_d8_sync/refactored/givat_ram_cbs/For_approval/forecast_givaat_ram_2040_for_approval_261227_summary.txt",
+          "legacy_pass_count": null,
+          "refactored_pass_count": null,
+          "check_count": null
+        },
+        "baseline_2020": {
+          "match": true,
+          "legacy": "/tmp/jtmt_d8_sync/legacy/givat_ram_cbs/For_approval/Reference_tabels/2020_jtmt_forcast_full_261227_with_taz_changes.xlsx",
+          "refactored": "/tmp/jtmt_d8_sync/refactored/givat_ram_cbs/For_approval/Reference_tabels/2020_jtmt_forcast_full_261227_with_taz_changes.xlsx",
+          "legacy_pass_count": null,
+          "refactored_pass_count": null,
+          "check_count": null
+        },
+        "checks": {
+          "match": true,
+          "legacy": "/tmp/jtmt_d8_sync/legacy/givat_ram_cbs/For_approval/261227_checks_report2040_V4_givaat_ram.xlsx",
+          "refactored": "/tmp/jtmt_d8_sync/refactored/givat_ram_cbs/For_approval/261227_checks_report2040_V4_givaat_ram.xlsx",
+          "legacy_pass_count": 17,
+          "refactored_pass_count": 17,
+          "check_count": 17
+        }
+      }
+    },
+    "givat_zeev_2030": {
+      "all_match": true,
+      "artifacts": {
+        "scenario_csv": {
+          "match": true,
+          "legacy": "/tmp/jtmt_d8_sync/legacy/givat_zeev_2030/261004_project_scenario2030_V4_givaat_zeev_real.csv",
+          "refactored": "/tmp/jtmt_d8_sync/refactored/givat_zeev_2030/261004_project_scenario2030_V4_givaat_zeev_real.csv",
+          "legacy_pass_count": null,
+          "refactored_pass_count": null,
+          "check_count": null
+        },
+        "puma_csv": {
+          "match": true,
+          "legacy": "/tmp/jtmt_d8_sync/legacy/givat_zeev_2030/261004_puma2030_V4\u05b9_givaat_zeev_real.csv",
+          "refactored": "/tmp/jtmt_d8_sync/refactored/givat_zeev_2030/261004_puma2030_V4\u05b9_givaat_zeev_real.csv",
+          "legacy_pass_count": null,
+          "refactored_pass_count": null,
+          "check_count": null
+        },
+        "approval": {
+          "match": true,
+          "legacy": "/tmp/jtmt_d8_sync/legacy/givat_zeev_2030/For_approval/forecast_givaat_zeev_real_2030_for_approval_261004.xlsx",
+          "refactored": "/tmp/jtmt_d8_sync/refactored/givat_zeev_2030/For_approval/forecast_givaat_zeev_real_2030_for_approval_261004.xlsx",
+          "legacy_pass_count": null,
+          "refactored_pass_count": null,
+          "check_count": null
+        },
+        "summary": {
+          "match": true,
+          "legacy": "/tmp/jtmt_d8_sync/legacy/givat_zeev_2030/For_approval/forecast_givaat_zeev_real_2030_for_approval_261004_summary.txt",
+          "refactored": "/tmp/jtmt_d8_sync/refactored/givat_zeev_2030/For_approval/forecast_givaat_zeev_real_2030_for_approval_261004_summary.txt",
+          "legacy_pass_count": null,
+          "refactored_pass_count": null,
+          "check_count": null
+        },
+        "baseline_2020": {
+          "match": true,
+          "legacy": "/tmp/jtmt_d8_sync/legacy/givat_zeev_2030/For_approval/Reference_tabels/2020_jtmt_forcast_full_261004_with_taz_changes.xlsx",
+          "refactored": "/tmp/jtmt_d8_sync/refactored/givat_zeev_2030/For_approval/Reference_tabels/2020_jtmt_forcast_full_261004_with_taz_changes.xlsx",
+          "legacy_pass_count": null,
+          "refactored_pass_count": null,
+          "check_count": null
+        },
+        "checks": {
+          "match": true,
+          "legacy": "/tmp/jtmt_d8_sync/legacy/givat_zeev_2030/For_approval/261004_checks_report2030_V4_givaat_zeev_real.xlsx",
+          "refactored": "/tmp/jtmt_d8_sync/refactored/givat_zeev_2030/For_approval/261004_checks_report2030_V4_givaat_zeev_real.xlsx",
+          "legacy_pass_count": 14,
+          "refactored_pass_count": 14,
+          "check_count": 17
+        }
+      }
+    },
+    "givat_zeev_2040": {
+      "all_match": true,
+      "artifacts": {
+        "scenario_csv": {
+          "match": true,
+          "legacy": "/tmp/jtmt_d8_sync/legacy/givat_zeev_2040/261004_project_scenario2040_V4_givaat_zeev_real.csv",
+          "refactored": "/tmp/jtmt_d8_sync/refactored/givat_zeev_2040/261004_project_scenario2040_V4_givaat_zeev_real.csv",
+          "legacy_pass_count": null,
+          "refactored_pass_count": null,
+          "check_count": null
+        },
+        "puma_csv": {
+          "match": true,
+          "legacy": "/tmp/jtmt_d8_sync/legacy/givat_zeev_2040/261004_puma2040_V4\u05b9_givaat_zeev_real.csv",
+          "refactored": "/tmp/jtmt_d8_sync/refactored/givat_zeev_2040/261004_puma2040_V4\u05b9_givaat_zeev_real.csv",
+          "legacy_pass_count": null,
+          "refactored_pass_count": null,
+          "check_count": null
+        },
+        "approval": {
+          "match": true,
+          "legacy": "/tmp/jtmt_d8_sync/legacy/givat_zeev_2040/For_approval/forecast_givaat_zeev_real_2040_for_approval_261004.xlsx",
+          "refactored": "/tmp/jtmt_d8_sync/refactored/givat_zeev_2040/For_approval/forecast_givaat_zeev_real_2040_for_approval_261004.xlsx",
+          "legacy_pass_count": null,
+          "refactored_pass_count": null,
+          "check_count": null
+        },
+        "summary": {
+          "match": true,
+          "legacy": "/tmp/jtmt_d8_sync/legacy/givat_zeev_2040/For_approval/forecast_givaat_zeev_real_2040_for_approval_261004_summary.txt",
+          "refactored": "/tmp/jtmt_d8_sync/refactored/givat_zeev_2040/For_approval/forecast_givaat_zeev_real_2040_for_approval_261004_summary.txt",
+          "legacy_pass_count": null,
+          "refactored_pass_count": null,
+          "check_count": null
+        },
+        "baseline_2020": {
+          "match": true,
+          "legacy": "/tmp/jtmt_d8_sync/legacy/givat_zeev_2040/For_approval/Reference_tabels/2020_jtmt_forcast_full_261004_with_taz_changes.xlsx",
+          "refactored": "/tmp/jtmt_d8_sync/refactored/givat_zeev_2040/For_approval/Reference_tabels/2020_jtmt_forcast_full_261004_with_taz_changes.xlsx",
+          "legacy_pass_count": null,
+          "refactored_pass_count": null,
+          "check_count": null
+        },
+        "checks": {
+          "match": true,
+          "legacy": "/tmp/jtmt_d8_sync/legacy/givat_zeev_2040/For_approval/261004_checks_report2040_V4_givaat_zeev_real.xlsx",
+          "refactored": "/tmp/jtmt_d8_sync/refactored/givat_zeev_2040/For_approval/261004_checks_report2040_V4_givaat_zeev_real.xlsx",
+          "legacy_pass_count": 14,
+          "refactored_pass_count": 14,
+          "check_count": 17
+        }
+      }
+    },
+    "givat_zeev_2050": {
+      "all_match": true,
+      "artifacts": {
+        "scenario_csv": {
+          "match": true,
+          "legacy": "/tmp/jtmt_d8_sync/legacy/givat_zeev_2050/261004_project_scenario2050_V4_givaat_zeev_real.csv",
+          "refactored": "/tmp/jtmt_d8_sync/refactored/givat_zeev_2050/261004_project_scenario2050_V4_givaat_zeev_real.csv",
+          "legacy_pass_count": null,
+          "refactored_pass_count": null,
+          "check_count": null
+        },
+        "puma_csv": {
+          "match": true,
+          "legacy": "/tmp/jtmt_d8_sync/legacy/givat_zeev_2050/261004_puma2050_V4\u05b9_givaat_zeev_real.csv",
+          "refactored": "/tmp/jtmt_d8_sync/refactored/givat_zeev_2050/261004_puma2050_V4\u05b9_givaat_zeev_real.csv",
+          "legacy_pass_count": null,
+          "refactored_pass_count": null,
+          "check_count": null
+        },
+        "approval": {
+          "match": true,
+          "legacy": "/tmp/jtmt_d8_sync/legacy/givat_zeev_2050/For_approval/forecast_givaat_zeev_real_2050_for_approval_261004.xlsx",
+          "refactored": "/tmp/jtmt_d8_sync/refactored/givat_zeev_2050/For_approval/forecast_givaat_zeev_real_2050_for_approval_261004.xlsx",
+          "legacy_pass_count": null,
+          "refactored_pass_count": null,
+          "check_count": null
+        },
+        "summary": {
+          "match": true,
+          "legacy": "/tmp/jtmt_d8_sync/legacy/givat_zeev_2050/For_approval/forecast_givaat_zeev_real_2050_for_approval_261004_summary.txt",
+          "refactored": "/tmp/jtmt_d8_sync/refactored/givat_zeev_2050/For_approval/forecast_givaat_zeev_real_2050_for_approval_261004_summary.txt",
+          "legacy_pass_count": null,
+          "refactored_pass_count": null,
+          "check_count": null
+        },
+        "baseline_2020": {
+          "match": true,
+          "legacy": "/tmp/jtmt_d8_sync/legacy/givat_zeev_2050/For_approval/Reference_tabels/2020_jtmt_forcast_full_261004_with_taz_changes.xlsx",
+          "refactored": "/tmp/jtmt_d8_sync/refactored/givat_zeev_2050/For_approval/Reference_tabels/2020_jtmt_forcast_full_261004_with_taz_changes.xlsx",
+          "legacy_pass_count": null,
+          "refactored_pass_count": null,
+          "check_count": null
+        },
+        "checks": {
+          "match": true,
+          "legacy": "/tmp/jtmt_d8_sync/legacy/givat_zeev_2050/For_approval/261004_checks_report2050_V4_givaat_zeev_real.xlsx",
+          "refactored": "/tmp/jtmt_d8_sync/refactored/givat_zeev_2050/For_approval/261004_checks_report2050_V4_givaat_zeev_real.xlsx",
+          "legacy_pass_count": 14,
+          "refactored_pass_count": 14,
+          "check_count": 17
+        }
+      }
+    },
+    "kfar_with_proj": {
+      "all_match": true,
+      "artifacts": {
+        "scenario_csv": {
+          "match": true,
+          "legacy": "/tmp/jtmt_d8_sync/legacy/kfar_with_proj/261220_project_scenario2040_V4_kfar_oranim_with_proj.csv",
+          "refactored": "/tmp/jtmt_d8_sync/refactored/kfar_with_proj/261220_project_scenario2040_V4_kfar_oranim_with_proj.csv",
+          "legacy_pass_count": null,
+          "refactored_pass_count": null,
+          "check_count": null
+        },
+        "puma_csv": {
+          "match": true,
+          "legacy": "/tmp/jtmt_d8_sync/legacy/kfar_with_proj/261220_puma2040_V4\u05b9_kfar_oranim_with_proj.csv",
+          "refactored": "/tmp/jtmt_d8_sync/refactored/kfar_with_proj/261220_puma2040_V4\u05b9_kfar_oranim_with_proj.csv",
+          "legacy_pass_count": null,
+          "refactored_pass_count": null,
+          "check_count": null
+        },
+        "approval": {
+          "match": true,
+          "legacy": "/tmp/jtmt_d8_sync/legacy/kfar_with_proj/For_approval/forecast_kfar_oranim_with_proj_2040_for_approval_261220.xlsx",
+          "refactored": "/tmp/jtmt_d8_sync/refactored/kfar_with_proj/For_approval/forecast_kfar_oranim_with_proj_2040_for_approval_261220.xlsx",
+          "legacy_pass_count": null,
+          "refactored_pass_count": null,
+          "check_count": null
+        },
+        "summary": {
+          "match": true,
+          "legacy": "/tmp/jtmt_d8_sync/legacy/kfar_with_proj/For_approval/forecast_kfar_oranim_with_proj_2040_for_approval_261220_summary.txt",
+          "refactored": "/tmp/jtmt_d8_sync/refactored/kfar_with_proj/For_approval/forecast_kfar_oranim_with_proj_2040_for_approval_261220_summary.txt",
+          "legacy_pass_count": null,
+          "refactored_pass_count": null,
+          "check_count": null
+        },
+        "baseline_2020": {
+          "match": true,
+          "legacy": "/tmp/jtmt_d8_sync/legacy/kfar_with_proj/For_approval/Reference_tabels/2020_jtmt_forcast_full_261220_with_taz_changes.xlsx",
+          "refactored": "/tmp/jtmt_d8_sync/refactored/kfar_with_proj/For_approval/Reference_tabels/2020_jtmt_forcast_full_261220_with_taz_changes.xlsx",
+          "legacy_pass_count": null,
+          "refactored_pass_count": null,
+          "check_count": null
+        },
+        "checks": {
+          "match": true,
+          "legacy": "/tmp/jtmt_d8_sync/legacy/kfar_with_proj/For_approval/261220_checks_report2040_V4_kfar_oranim_with_proj.xlsx",
+          "refactored": "/tmp/jtmt_d8_sync/refactored/kfar_with_proj/For_approval/261220_checks_report2040_V4_kfar_oranim_with_proj.xlsx",
+          "legacy_pass_count": 16,
+          "refactored_pass_count": 16,
+          "check_count": 17
+        }
+      }
+    },
+    "kfar_without_proj": {
+      "all_match": true,
+      "artifacts": {
+        "scenario_csv": {
+          "match": true,
+          "legacy": "/tmp/jtmt_d8_sync/legacy/kfar_without_proj/261220_project_scenario2040_V4_kfar_oranim_without_proj.csv",
+          "refactored": "/tmp/jtmt_d8_sync/refactored/kfar_without_proj/261220_project_scenario2040_V4_kfar_oranim_without_proj.csv",
+          "legacy_pass_count": null,
+          "refactored_pass_count": null,
+          "check_count": null
+        },
+        "puma_csv": {
+          "match": true,
+          "legacy": "/tmp/jtmt_d8_sync/legacy/kfar_without_proj/261220_puma2040_V4\u05b9_kfar_oranim_without_proj.csv",
+          "refactored": "/tmp/jtmt_d8_sync/refactored/kfar_without_proj/261220_puma2040_V4\u05b9_kfar_oranim_without_proj.csv",
+          "legacy_pass_count": null,
+          "refactored_pass_count": null,
+          "check_count": null
+        },
+        "approval": {
+          "match": true,
+          "legacy": "/tmp/jtmt_d8_sync/legacy/kfar_without_proj/For_approval/forecast_kfar_oranim_without_proj_2040_for_approval_261220.xlsx",
+          "refactored": "/tmp/jtmt_d8_sync/refactored/kfar_without_proj/For_approval/forecast_kfar_oranim_without_proj_2040_for_approval_261220.xlsx",
+          "legacy_pass_count": null,
+          "refactored_pass_count": null,
+          "check_count": null
+        },
+        "summary": {
+          "match": true,
+          "legacy": "/tmp/jtmt_d8_sync/legacy/kfar_without_proj/For_approval/forecast_kfar_oranim_without_proj_2040_for_approval_261220_summary.txt",
+          "refactored": "/tmp/jtmt_d8_sync/refactored/kfar_without_proj/For_approval/forecast_kfar_oranim_without_proj_2040_for_approval_261220_summary.txt",
+          "legacy_pass_count": null,
+          "refactored_pass_count": null,
+          "check_count": null
+        },
+        "baseline_2020": {
+          "match": true,
+          "legacy": "/tmp/jtmt_d8_sync/legacy/kfar_without_proj/For_approval/Reference_tabels/2020_jtmt_forcast_full_261220_with_taz_changes.xlsx",
+          "refactored": "/tmp/jtmt_d8_sync/refactored/kfar_without_proj/For_approval/Reference_tabels/2020_jtmt_forcast_full_261220_with_taz_changes.xlsx",
+          "legacy_pass_count": null,
+          "refactored_pass_count": null,
+          "check_count": null
+        },
+        "checks": {
+          "match": true,
+          "legacy": "/tmp/jtmt_d8_sync/legacy/kfar_without_proj/For_approval/261220_checks_report2040_V4_kfar_oranim_without_proj.xlsx",
+          "refactored": "/tmp/jtmt_d8_sync/refactored/kfar_without_proj/For_approval/261220_checks_report2040_V4_kfar_oranim_without_proj.xlsx",
+          "legacy_pass_count": 15,
+          "refactored_pass_count": 15,
+          "check_count": 17
+        }
+      }
+    },
+    "mitzpe": {
+      "all_match": true,
+      "artifacts": {
+        "scenario_csv": {
+          "match": true,
+          "legacy": "/tmp/jtmt_d8_sync/legacy/mitzpe/261109_project_scenario2040_V4_metzpe_talpiot.csv",
+          "refactored": "/tmp/jtmt_d8_sync/refactored/mitzpe/261109_project_scenario2040_V4_metzpe_talpiot.csv",
+          "legacy_pass_count": null,
+          "refactored_pass_count": null,
+          "check_count": null
+        },
+        "puma_csv": {
+          "match": true,
+          "legacy": "/tmp/jtmt_d8_sync/legacy/mitzpe/261109_puma2040_V4\u05b9_metzpe_talpiot.csv",
+          "refactored": "/tmp/jtmt_d8_sync/refactored/mitzpe/261109_puma2040_V4\u05b9_metzpe_talpiot.csv",
+          "legacy_pass_count": null,
+          "refactored_pass_count": null,
+          "check_count": null
+        },
+        "approval": {
+          "match": true,
+          "legacy": "/tmp/jtmt_d8_sync/legacy/mitzpe/For_approval/forecast_metzpe_talpiot_2040_for_approval_261109.xlsx",
+          "refactored": "/tmp/jtmt_d8_sync/refactored/mitzpe/For_approval/forecast_metzpe_talpiot_2040_for_approval_261109.xlsx",
+          "legacy_pass_count": null,
+          "refactored_pass_count": null,
+          "check_count": null
+        },
+        "summary": {
+          "match": true,
+          "legacy": "/tmp/jtmt_d8_sync/legacy/mitzpe/For_approval/forecast_metzpe_talpiot_2040_for_approval_261109_summary.txt",
+          "refactored": "/tmp/jtmt_d8_sync/refactored/mitzpe/For_approval/forecast_metzpe_talpiot_2040_for_approval_261109_summary.txt",
+          "legacy_pass_count": null,
+          "refactored_pass_count": null,
+          "check_count": null
+        },
+        "baseline_2020": {
+          "match": true,
+          "legacy": "/tmp/jtmt_d8_sync/legacy/mitzpe/For_approval/Reference_tabels/2020_jtmt_forcast_full_261109_with_taz_changes.xlsx",
+          "refactored": "/tmp/jtmt_d8_sync/refactored/mitzpe/For_approval/Reference_tabels/2020_jtmt_forcast_full_261109_with_taz_changes.xlsx",
+          "legacy_pass_count": null,
+          "refactored_pass_count": null,
+          "check_count": null
+        },
+        "checks": {
+          "match": true,
+          "legacy": "/tmp/jtmt_d8_sync/legacy/mitzpe/For_approval/261109_checks_report2040_V4_metzpe_talpiot.xlsx",
+          "refactored": "/tmp/jtmt_d8_sync/refactored/mitzpe/For_approval/261109_checks_report2040_V4_metzpe_talpiot.xlsx",
+          "legacy_pass_count": 14,
+          "refactored_pass_count": 14,
+          "check_count": 17
+        }
+      }
+    }
+  }
+}

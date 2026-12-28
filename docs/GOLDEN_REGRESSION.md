@@ -1,6 +1,6 @@
 # Golden regression: Kfar Oranim
 
-This note records the Kfar Oranim comparison of the refactored engine against original `722d2c0` outputs and against the customer package. Customer-package discrepancies are listed separately from refactoring defects.
+This note records the historical Kfar Oranim comparison of the refactored engine against original `722d2c0` outputs and against the customer package. It is preserved as `722d2c0` evidence. A later `d8cb16d` comparison must not overwrite these results. Customer-package discrepancies are listed separately from refactoring defects.
 
 Oracle: original engine commit `722d2c0`, run on macOS with isolated outputs under `/tmp/kfar_oranim_legacy`.
 Customer package: `/Users/elior/Downloads/כפר_אורנים_298/קבצי עבודה/תחזיות_דמוגרפיות`.
@@ -85,3 +85,4 @@ All other shared 2020 workbook columns match the customer file.
 - Intermediate baseline stages are covered through the final 2020 workbook, not by a separate golden dump of every intermediate file.
 - Golden tests skip unless external customer, legacy, and refactored directories are supplied.
 - Full behavioral equivalence for every customer package is still not claimed.
+- The later `d8cb16d` comparison is recorded separately in [SYNC_D8CB16D.md](SYNC_D8CB16D.md) and does not replace this `722d2c0` note.

@@ -1,8 +1,8 @@
 # JTMT forecast engine operator guide
 
-This package is a technical refactor of the `722d2c0` notebook pipeline. The original notebooks and helpers remain in the repository as the regression oracle.
+This package is a technical refactor of the notebook pipeline. The original notebooks and helpers remain in the repository as regression oracles. Default `reference_dataset_version` is `d8cb16d`. Version `722d2c0` remains available and resolves to the previous PUMA layer and templates.
 
-Full behavioral equivalence is **not** claimed until the requested customer input/output datasets, any remaining external reference files, and the original environment specification are received and compared.
+The required `d8cb16d` customer scenarios were compared with a fresh original-engine oracle. Potential workflow, `index_with_poten=1`, and packages outside that set remain unverified.
 
 ## Runtime
 
@@ -37,7 +37,7 @@ If more than one `TAZ_V*.shp` exists, the engine keeps `matching_files[0]` and l
 
 ## Isolation
 
-Each run writes `{work_root}/{job_id}/{attempt_id}/{inputs,intermediates,outputs,logs,monitoring,cache}`. Every attempt starts from a clean workspace, including retries that reuse the same `attempt_id` under Step Functions or ECS Fargate. Previous attempt logs and candidate outputs are copied to `{work_root}/{job_id}/diagnostics/{attempt_id}/` before the retry wipe. Published artifacts under `{output_root}/{job_id}/{attempt_id}` are left in place. `job_id` and `attempt_id` must be a single safe path segment. Any `attempt_id` that case-folds to `diagnostics` is reserved. `work_root` must not overlap the published attempt directory, including case aliases such as `Shared` and `shared`. Job and attempt directories must not be symlinks.
+Each run writes `{work_root}/{job_id}/{attempt_id}/{inputs,intermediates,outputs,logs,monitoring,cache}`. `logs/status.json` and `logs/job.log` record the effective `reference_dataset_version` and the resolved PUMA spatial layer and year template. Every attempt starts from a clean workspace, including retries that reuse the same `attempt_id` under Step Functions or ECS Fargate. Previous attempt logs and candidate outputs are copied to `{work_root}/{job_id}/diagnostics/{attempt_id}/` before the retry wipe. Published artifacts under `{output_root}/{job_id}/{attempt_id}` are left in place. `job_id` and `attempt_id` must be a single safe path segment. Any `attempt_id` that case-folds to `diagnostics` is reserved. `work_root` must not overlap the published attempt directory, including case aliases such as `Shared` and `shared`. Job and attempt directories must not be symlinks.
 
 Ad-hoc success is published only after ERROR-level checks pass. WARNING checks do not fail the job. Potential and baseline jobs publish after the workflow completes.
 
@@ -95,7 +95,7 @@ pytest tests/golden -m golden \
 
 Equivalent environment variables: `JTMT_GOLDEN_CUSTOMER_DIR`, `JTMT_GOLDEN_LEGACY_OUTPUTS`, `JTMT_GOLDEN_REFACTORED_OUTPUTS`, `JTMT_GOLDEN_PUBLISHED_DIR`, `JTMT_GOLDEN_REPORT_PATH`.
 
-The harness compares the refactored engine to original `722d2c0` outputs. Customer-package discrepancies are written to the report and documented separately from refactoring defects.
+The historical harness compares the refactored engine to original `722d2c0` outputs. A `d8cb16d` comparison must use the matching dataset version, identical inputs, and a fresh original-engine run. Customer-package discrepancies are written to the report and documented separately from refactoring defects.
 
 ## What this refactor does not do
 

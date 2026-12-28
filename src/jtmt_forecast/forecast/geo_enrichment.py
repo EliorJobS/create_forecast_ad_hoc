@@ -11,7 +11,7 @@ def enrich_forecast_geography(forecast, catalog):
     forecast_point = make_point(forecast)
     urban = load_shp(catalog.require("adhoc.urban"))
     schooldistrict = load_shp(catalog.require("adhoc.schooldistrict"))
-    puma = load_shp(catalog.require("adhoc.poly_pumas_v1"))
+    puma = load_shp(catalog.require("adhoc.poly_pumas"))
     jerusalem_city = load_shp(catalog.require("adhoc.in_jeru"))
     subdistrict_il = load_gdb(catalog.require("adhoc.subdistrict"), "subdistrict2008_ITM")
     muni_jtmt = load_gdb(catalog.require("adhoc.muni_border"), "muni_under_JTMT_ITM")
