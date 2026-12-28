@@ -9,6 +9,8 @@ Runtime reads live datasets from a configurable reference root. Duplicate FileGD
 
 An older version identifier does not resolve to the newer files. Unknown versions are rejected. Baseline export still uses `create_forecast_basic/background_files/poly_pumas.shp` for both versions.
 
+Beit Shemesh datasets are not a supported `reference_dataset_version`. They differ from both `722d2c0` and `d8cb16d` and must not be labeled as either version. See [BEIT_SHEMESH_COMPATIBILITY.md](BEIT_SHEMESH_COMPATIBILITY.md).
+
 Divergent copies that must stay separate:
 
 - Ad-hoc PUMA layer vs `create_forecast_basic/background_files/poly_pumas.shp` (baseline export)

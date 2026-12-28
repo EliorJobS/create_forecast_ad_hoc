@@ -78,4 +78,4 @@ Givat Ram CBS recomputation produced a 136-column 2020 workbook with `pop_check 
 
 Automated tests: `pytest tests --ignore=tests/golden` → 74 passed. Docker `tests/docker tests/unit tests/spatial tests/isolation` → 63 passed, 1 skipped.
 
-Potential workflow, `index_with_poten=1`, and customer packages outside this set remain unverified.
+This note remains the record of the first eight `d8cb16d` scenarios. Later remaining standard scenarios are in [GOLDEN_REGRESSION_REMAINING_D8CB16D.md](GOLDEN_REGRESSION_REMAINING_D8CB16D.md). Cumulative coverage is in [REGRESSION_COVERAGE.md](REGRESSION_COVERAGE.md). Beit Shemesh is assessed separately in [BEIT_SHEMESH_COMPATIBILITY.md](BEIT_SHEMESH_COMPATIBILITY.md). Potential workflow, `index_with_poten=1`, `kollim_factor>0`, and Beit Shemesh remain outside the verified standard scope.

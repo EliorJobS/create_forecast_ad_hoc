@@ -1,0 +1,356 @@
+{
+  "oracle_commit": "d8cb16d6bd4114231fb773e0fe31a98a8426ed25",
+  "refactored_commit": "d597c60fb6d39579f2e38a197b6072d38181b8cb",
+  "reference_dataset_version": "d8cb16d",
+  "puma_spatial_layer": "background_files/poly_pumas.shp",
+  "puma_template": "background_files/puma2040_261224.csv",
+  "common_settings": {
+    "workflow": "adhoc",
+    "new_taz_made": 1,
+    "index_with_poten": 0,
+    "kollim_factor": 0
+  },
+  "tolerances": {
+    "rtol": 1e-09,
+    "atol": 1e-08
+  },
+  "baseline_rebuild": false,
+  "baseline_reason": "No TAZ_V*.shp at For_approval/Reference_tabels/shp root; packaged 2020_jtmt_forcast_full_250226.xlsx used",
+  "customer_packages_copied_into_git": false,
+  "generated_forecast_artifacts_copied_into_git": false,
+  "scenarios": {
+    "mitzpe_talpiot1": {
+      "package": "מצפה_תלפיות_284",
+      "forecast_version": "mitzpe_talpiot1",
+      "v_date": "260809",
+      "target_year": 2040,
+      "file_date": "260809",
+      "file_date_assumption": "historical output date; not supplied by customer notes",
+      "oracle_exit": 0,
+      "refactored_exit": 0,
+      "published": true,
+      "published_file_count": 23,
+      "checks_pass_count": 16,
+      "check_count": 17,
+      "warning_failures": [
+        {
+          "check": "all_zero_row",
+          "taz": [
+            3208,
+            3209
+          ]
+        }
+      ],
+      "all_match": true,
+      "artifacts": {
+        "scenario_csv": {
+          "match": true,
+          "rows_left": 907,
+          "rows_right": 907,
+          "ncols_left": 36,
+          "ncols_right": 36,
+          "taz_coverage_left": 907,
+          "taz_coverage_right": 907
+        },
+        "puma_csv": {
+          "match": true,
+          "rows_left": 907,
+          "rows_right": 907,
+          "ncols_left": 6,
+          "ncols_right": 6,
+          "taz_coverage_left": 907,
+          "taz_coverage_right": 907
+        },
+        "approval": {
+          "match": true,
+          "sheets": [
+            "נתונים",
+            "חלוקה לאזורי תנועה",
+            "מקדמי חישוב"
+          ],
+          "sheet_match": true
+        },
+        "summary": {
+          "match": true
+        },
+        "baseline_2020": {
+          "match": true,
+          "reason": "neither engine rebuilt a dated 2020 workbook"
+        },
+        "checks": {
+          "match": true,
+          "legacy_pass_count": 16,
+          "refactored_pass_count": 16,
+          "check_count": 17
+        },
+        "for_us": {
+          "match": true
+        },
+        "taz_for_approval": {
+          "match": true,
+          "rows_left": 5,
+          "rows_right": 5,
+          "geom_equals_count": 5
+        },
+        "new_taz_for_project": {
+          "match": true,
+          "rows_left": 5,
+          "rows_right": 5,
+          "geom_equals_count": 5
+        },
+        "plans_polygons": {
+          "match": true,
+          "rows_left": 6,
+          "rows_right": 6,
+          "geom_equals_count": 6
+        }
+      }
+    },
+    "mitzpe_talpiot2": {
+      "package": "מצפה_תלפיות_284",
+      "forecast_version": "mitzpe_talpiot2",
+      "v_date": "260809",
+      "target_year": 2040,
+      "file_date": "260809",
+      "file_date_assumption": "historical output date; not supplied by customer notes",
+      "oracle_exit": 0,
+      "refactored_exit": 0,
+      "published": true,
+      "published_file_count": 23,
+      "checks_pass_count": 17,
+      "check_count": 17,
+      "warning_failures": [],
+      "all_match": true,
+      "artifacts": {
+        "scenario_csv": {
+          "match": true,
+          "rows_left": 907,
+          "rows_right": 907,
+          "ncols_left": 36,
+          "ncols_right": 36,
+          "taz_coverage_left": 907,
+          "taz_coverage_right": 907
+        },
+        "puma_csv": {
+          "match": true,
+          "rows_left": 907,
+          "rows_right": 907,
+          "ncols_left": 6,
+          "ncols_right": 6,
+          "taz_coverage_left": 907,
+          "taz_coverage_right": 907
+        },
+        "approval": {
+          "match": true,
+          "sheets": [
+            "נתונים",
+            "חלוקה לאזורי תנועה",
+            "מקדמי חישוב"
+          ],
+          "sheet_match": true
+        },
+        "summary": {
+          "match": true
+        },
+        "baseline_2020": {
+          "match": true,
+          "reason": "neither engine rebuilt a dated 2020 workbook"
+        },
+        "checks": {
+          "match": true,
+          "legacy_pass_count": 17,
+          "refactored_pass_count": 17,
+          "check_count": 17
+        },
+        "for_us": {
+          "match": true
+        },
+        "taz_for_approval": {
+          "match": true,
+          "rows_left": 5,
+          "rows_right": 5,
+          "geom_equals_count": 5
+        },
+        "new_taz_for_project": {
+          "match": true,
+          "rows_left": 5,
+          "rows_right": 5,
+          "geom_equals_count": 5
+        },
+        "plans_polygons": {
+          "match": true,
+          "rows_left": 6,
+          "rows_right": 6,
+          "geom_equals_count": 6
+        }
+      }
+    },
+    "emek_tzion0": {
+      "package": "עמק_ציון_הרחבת בית חולים שערי צדק_29_287",
+      "forecast_version": "emek_tzion0",
+      "v_date": "260810",
+      "target_year": 2040,
+      "file_date": "260810",
+      "file_date_assumption": "historical output date; not supplied by customer notes",
+      "oracle_exit": 0,
+      "refactored_exit": 0,
+      "published": true,
+      "published_file_count": 23,
+      "checks_pass_count": 16,
+      "check_count": 17,
+      "warning_failures": [
+        {
+          "check": "all_zero_row",
+          "taz": [
+            4106,
+            4107,
+            4108
+          ]
+        }
+      ],
+      "all_match": true,
+      "artifacts": {
+        "scenario_csv": {
+          "match": true,
+          "rows_left": 908,
+          "rows_right": 908,
+          "ncols_left": 36,
+          "ncols_right": 36,
+          "taz_coverage_left": 908,
+          "taz_coverage_right": 908
+        },
+        "puma_csv": {
+          "match": true,
+          "rows_left": 908,
+          "rows_right": 908,
+          "ncols_left": 6,
+          "ncols_right": 6,
+          "taz_coverage_left": 908,
+          "taz_coverage_right": 908
+        },
+        "approval": {
+          "match": true,
+          "sheets": [
+            "נתונים",
+            "חלוקה לאזורי תנועה",
+            "מקדמי חישוב"
+          ],
+          "sheet_match": true
+        },
+        "summary": {
+          "match": true
+        },
+        "baseline_2020": {
+          "match": true,
+          "reason": "neither engine rebuilt a dated 2020 workbook"
+        },
+        "checks": {
+          "match": true,
+          "legacy_pass_count": 16,
+          "refactored_pass_count": 16,
+          "check_count": 17
+        },
+        "for_us": {
+          "match": true
+        },
+        "taz_for_approval": {
+          "match": true,
+          "rows_left": 3,
+          "rows_right": 3,
+          "geom_equals_count": 3
+        },
+        "new_taz_for_project": {
+          "match": true,
+          "rows_left": 3,
+          "rows_right": 3,
+          "geom_equals_count": 3
+        },
+        "plans_polygons": {
+          "match": true,
+          "rows_left": 3,
+          "rows_right": 3,
+          "geom_equals_count": 3
+        }
+      }
+    },
+    "emek_tzion": {
+      "package": "עמק_ציון_הרחבת בית חולים שערי צדק_29_287",
+      "forecast_version": "emek_tzion",
+      "v_date": "260809",
+      "target_year": 2040,
+      "file_date": "260809",
+      "file_date_assumption": "historical output date; not supplied by customer notes",
+      "oracle_exit": 0,
+      "refactored_exit": 0,
+      "published": true,
+      "published_file_count": 23,
+      "checks_pass_count": 17,
+      "check_count": 17,
+      "warning_failures": [],
+      "all_match": true,
+      "artifacts": {
+        "scenario_csv": {
+          "match": true,
+          "rows_left": 908,
+          "rows_right": 908,
+          "ncols_left": 36,
+          "ncols_right": 36,
+          "taz_coverage_left": 908,
+          "taz_coverage_right": 908
+        },
+        "puma_csv": {
+          "match": true,
+          "rows_left": 908,
+          "rows_right": 908,
+          "ncols_left": 6,
+          "ncols_right": 6,
+          "taz_coverage_left": 908,
+          "taz_coverage_right": 908
+        },
+        "approval": {
+          "match": true,
+          "sheets": [
+            "נתונים",
+            "חלוקה לאזורי תנועה",
+            "מקדמי חישוב"
+          ],
+          "sheet_match": true
+        },
+        "summary": {
+          "match": true
+        },
+        "baseline_2020": {
+          "match": true,
+          "reason": "neither engine rebuilt a dated 2020 workbook"
+        },
+        "checks": {
+          "match": true,
+          "legacy_pass_count": 17,
+          "refactored_pass_count": 17,
+          "check_count": 17
+        },
+        "for_us": {
+          "match": true
+        },
+        "taz_for_approval": {
+          "match": true,
+          "rows_left": 3,
+          "rows_right": 3,
+          "geom_equals_count": 3
+        },
+        "new_taz_for_project": {
+          "match": true,
+          "rows_left": 3,
+          "rows_right": 3,
+          "geom_equals_count": 3
+        },
+        "plans_polygons": {
+          "match": true,
+          "rows_left": 3,
+          "rows_right": 3,
+          "geom_equals_count": 3
+        }
+      }
+    }
+  }
+}

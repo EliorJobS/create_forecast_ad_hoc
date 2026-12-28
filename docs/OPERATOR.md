@@ -2,7 +2,7 @@
 
 This package is a technical refactor of the notebook pipeline. The original notebooks and helpers remain in the repository as regression oracles. Default `reference_dataset_version` is `d8cb16d`. Version `722d2c0` remains available and resolves to the previous PUMA layer and templates.
 
-The required `d8cb16d` customer scenarios were compared with a fresh original-engine oracle. Potential workflow, `index_with_poten=1`, and packages outside that set remain unverified.
+Twelve standard customer scenarios were compared with a fresh original `d8cb16d` oracle. See [REGRESSION_COVERAGE.md](REGRESSION_COVERAGE.md). Beit Shemesh, the potential workflow, `index_with_poten=1`, and `kollim_factor>0` remain outside that verified scope.
 
 ## Runtime
 
@@ -95,7 +95,7 @@ pytest tests/golden -m golden \
 
 Equivalent environment variables: `JTMT_GOLDEN_CUSTOMER_DIR`, `JTMT_GOLDEN_LEGACY_OUTPUTS`, `JTMT_GOLDEN_REFACTORED_OUTPUTS`, `JTMT_GOLDEN_PUBLISHED_DIR`, `JTMT_GOLDEN_REPORT_PATH`.
 
-The historical harness compares the refactored engine to original `722d2c0` outputs. A `d8cb16d` comparison must use the matching dataset version, identical inputs, and a fresh original-engine run. Customer-package discrepancies are written to the report and documented separately from refactoring defects.
+The historical harness compares the refactored engine to original `722d2c0` outputs. A `d8cb16d` comparison must use the matching dataset version, identical inputs, and a fresh original-engine run. Customer-package discrepancies are written to the report and documented separately from refactoring defects. Durable comparison records are under `docs/`; customer packages and generated forecast artifacts stay outside Git. Recreate runs from the reproducibility notes in [REGRESSION_COVERAGE.md](REGRESSION_COVERAGE.md) and [GOLDEN_REGRESSION_REMAINING_D8CB16D.md](GOLDEN_REGRESSION_REMAINING_D8CB16D.md).
 
 ## What this refactor does not do
 
