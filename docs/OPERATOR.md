@@ -37,7 +37,28 @@ If more than one `TAZ_V*.shp` exists, the engine keeps `matching_files[0]` and l
 
 ## Isolation
 
-Each run writes `{work_root}/{job_id}/{attempt_id}/{inputs,intermediates,outputs,logs}`. Retries should use a new `attempt_id`. Ad-hoc success is published only after ERROR-level checks pass. WARNING checks do not fail the job. Potential and baseline jobs publish after the workflow completes.
+Each run writes `{work_root}/{job_id}/{attempt_id}/{inputs,intermediates,outputs,logs,monitoring,cache}`. Every attempt starts from a clean workspace, including retries that reuse the same `attempt_id` under Step Functions or ECS Fargate. Previous attempt logs and candidate outputs are copied to `{work_root}/{job_id}/diagnostics/{attempt_id}/` before the retry wipe. Published artifacts under `{output_root}/{job_id}/{attempt_id}` are left in place. `job_id` and `attempt_id` must be a single safe path segment. Any `attempt_id` that case-folds to `diagnostics` is reserved. `work_root` must not overlap the published attempt directory, including case aliases such as `Shared` and `shared`. Job and attempt directories must not be symlinks.
+
+Ad-hoc success is published only after ERROR-level checks pass. WARNING checks do not fail the job. Potential and baseline jobs publish after the workflow completes.
+
+A missing `For_approval/Reference_tabels/shp` directory fails the job. An existing shp directory with no `TAZ_V*.shp` still uses the packaged `2020_jtmt_forcast_full_250226.xlsx` baseline.
+
+## Approved architectural differences from `722d2c0`
+
+These differences are intentional and are not treated as business-logic changes:
+
+- ERROR checks block publication. Failed validation does not publish results for approval.
+- Archive move errors other than `PermissionError` fail the job.
+- Shapefile loads require `.shp/.shx/.dbf/.prj`.
+- `file_date` is a job parameter and defaults to today.
+- Invisible-mark cleanup runs only on staged job files.
+- Manual notebook rerun parameters are not restored.
+- CBS recompute writes the job cache and does not rewrite the packaged `background_files/stat_cbs_jtmt_2020.xlsx`.
+
+Pending customer confirmation, and not implemented as speculative fixes:
+
+- Whether `puma_checker.ipynb` and `add_results_to_geo.ipynb` are still required operational tools.
+- Whether packaged `create_potential_aprt/mimoshim_jtmt.xlsx` matches the original Windows network source.
 
 Published outputs keep the current dated filenames, including the Hebrew mark in the PUMA CSV name and the `for_us_*.xlsx` file that is actually CSV.
 
@@ -46,7 +67,7 @@ Published outputs keep the current dated filenames, including the Hebrew mark in
 ```bash
 docker build -f docker/Dockerfile -t jtmt-forecast:local .
 docker run --rm jtmt-forecast:local --help
-docker run --rm -e JTMT_IN_DOCKER=1 --entrypoint pytest jtmt-forecast:local tests/docker tests/unit tests/spatial
+docker run --rm -e JTMT_IN_DOCKER=1 --entrypoint pytest jtmt-forecast:local tests/docker tests/unit tests/spatial tests/isolation
 ```
 
 ## AWS boundary
@@ -58,6 +79,23 @@ The engine owns job execution, forecast math, file validation, local/S3 staging,
 - Exit `1`: other failure
 
 The surrounding platform owns auth, upload API, SQS/Step Functions/SNS, PostGIS job status, and frontend. Configure `storage_backend=s3`, `s3_bucket`, and `s3_prefix` in the job spec. When the backend is S3, `client_data_folder` is the object-key prefix of the staged client tree. Do not hardcode account-specific names.
+
+## Golden regression
+
+Customer packages and original-engine outputs stay outside the repository. Point the golden harness at those directories:
+
+```bash
+pytest tests/golden -m golden \
+  --customer-fixture /path/to/customer/תחזיות_דמוגרפיות \
+  --legacy-outputs /path/to/legacy/outputs \
+  --refactored-outputs /path/to/refactored/outputs \
+  --published-root /path/to/published \
+  --golden-report /tmp/golden_regression_report.json
+```
+
+Equivalent environment variables: `JTMT_GOLDEN_CUSTOMER_DIR`, `JTMT_GOLDEN_LEGACY_OUTPUTS`, `JTMT_GOLDEN_REFACTORED_OUTPUTS`, `JTMT_GOLDEN_PUBLISHED_DIR`, `JTMT_GOLDEN_REPORT_PATH`.
+
+The harness compares the refactored engine to original `722d2c0` outputs. Customer-package discrepancies are written to the report and documented separately from refactoring defects.
 
 ## What this refactor does not do
 

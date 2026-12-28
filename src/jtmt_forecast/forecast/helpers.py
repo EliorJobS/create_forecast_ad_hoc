@@ -11,9 +11,13 @@ from jtmt_forecast.io.gis import load_excel
 
 
 def find_geographic_layers(folder_path, pattern, suffix):
+    """Find matching layers in an existing directory.
+
+    A missing directory raises, matching original ``os.listdir`` behavior.
+    An existing directory with no matching files returns an empty list, which
+    is the original "no TAZ_V layer" path and may use the packaged baseline.
+    """
     folder_path = str(folder_path)
-    if not os.path.isdir(folder_path):
-        return []
     return [
         os.path.join(folder_path, file)
         for file in os.listdir(folder_path)

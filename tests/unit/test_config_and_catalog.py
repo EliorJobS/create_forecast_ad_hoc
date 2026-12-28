@@ -74,7 +74,7 @@ def test_load_job_config_from_mapping(tmp_path, repo_root):
           "reference_root": "%s"
         }
         """
-        % (tmp_path, tmp_path, tmp_path, repo_root),
+        % (tmp_path / "client", tmp_path / "published", tmp_path / "work", repo_root),
         encoding="utf-8",
     )
     cfg = load_job_config(job_spec=spec, repo_root=repo_root)

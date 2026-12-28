@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Any, Literal
 
 from jtmt_forecast.jobs.status import ConfigError
+from jtmt_forecast.jobs.workspace import paths_overlap, resolved_attempt_root, validate_attempt_identity
 
 Workflow = Literal["adhoc", "baseline", "potential", "adhoc_with_optional_steps"]
 ALLOWED_YEARS = (2030, 2040, 2050)
@@ -51,6 +52,7 @@ class JobConfig:
     def validate(self) -> None:
         if not self.job_id:
             raise ConfigError("job_id is required")
+        self.job_id, self.attempt_id = validate_attempt_identity(self.job_id, self.attempt_id)
         if self.workflow not in ALLOWED_WORKFLOWS:
             raise ConfigError(f"workflow must be one of {ALLOWED_WORKFLOWS}")
         if int(self.target_year) not in ALLOWED_YEARS:
@@ -73,6 +75,12 @@ class JobConfig:
             self.new_layer_path = Path(self.new_layer_path)
         if self.prior_output_root is not None:
             self.prior_output_root = Path(self.prior_output_root)
+        attempt_root = resolved_attempt_root(self.work_root, self.job_id, self.attempt_id)
+        publish_root = self.output_root / self.job_id / self.attempt_id
+        if paths_overlap(attempt_root, publish_root):
+            raise ConfigError(
+                "work_root and output_root must keep the attempt workspace and published outputs separate"
+            )
 
     @property
     def index_file_stem(self) -> str:

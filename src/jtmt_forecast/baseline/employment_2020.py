@@ -7,6 +7,37 @@ import geopandas as gpd
 from jtmt_forecast.baseline.students_current_year import run_students_current_year
 from jtmt_forecast.io.gis import drop_geo, load_excel, load_gdb, load_shp
 
+# Column lists and formulas match live emp_current_year.ipynb.
+POP_CHECK_COLS = [
+    "pop_0",
+    "pop_10",
+    "pop_15",
+    "pop_20",
+    "pop_25",
+    "pop_30",
+    "pop_35",
+    "pop_40",
+    "pop_45",
+    "pop_5",
+    "pop_50",
+    "pop_55",
+    "pop_60",
+    "pop_65",
+    "pop_70",
+    "pop_75up",
+]
+EMP_CHECK_COLS = ["Indus", "Com_hotel", "Business", "Public", "agri"]
+
+
+def compute_pop_check(taz):
+    """Legacy pop_check: round(sum(age bands) - pop)."""
+    return round(taz[POP_CHECK_COLS].sum(axis=1) - taz["pop"])
+
+
+def compute_check_emp_sum(taz):
+    """Legacy check_emp_sum: sector employment minus (emp_not_okev + emp_okev)."""
+    return taz[EMP_CHECK_COLS].sum(axis=1) - (taz["emp_not_okev"] + taz["emp_okev"])
+
 
 def run_employment_2020(paths):
     taz = run_students_current_year(paths)
@@ -54,12 +85,14 @@ def run_employment_2020(paths):
     taz["pop_25_just_from_aprt"] = taz["pop_25"]
     taz["pop_20"] = taz["pop_20"] + taz["student_dorms"] * 0.6
     taz["pop_25"] = taz["pop_25"] + taz["student_dorms"] * 0.4
+    taz["pop_check"] = compute_pop_check(taz)
 
     taz["pop_15_just_from_aprt"] = taz["pop_15"]
     taz.loc[taz["main_secto"] == "U_Orthodox", "pop"] = taz["pop"] + taz["yeshiva_dorms_pop_sum"]
     taz.loc[taz["main_secto"] == "U_Orthodox", "pop_15"] = taz["pop_15"] + taz["yeshiva_dorms_pop_15"]
     taz.loc[taz["main_secto"] == "U_Orthodox", "pop_20"] = taz["pop_20"] + taz["yeshiva_dorms_pop_20"]
     taz.loc[taz["main_secto"] == "U_Orthodox", "pop_25"] = taz["pop_25"] + taz["yeshiva_dorms_pop_25"]
+    taz["pop_check"] = compute_pop_check(taz)
 
     pre_woman = 0.5
     pre_man = 1 - pre_woman
@@ -173,9 +206,10 @@ def run_employment_2020(paths):
     ]
     taz = taz.fillna(0)
     taz["total_emp"] = taz["emp_not_okev"] + taz["emp_okev"] + taz["emp_Education"]
-    col = ["Indus", "Com_hotel", "Business", "Public", "agri"]
+    col = EMP_CHECK_COLS
     for i in col:
         taz["{}".format(i)] = taz["{}".format(i)] * (taz["emp_not_okev"] + taz["emp_okev"])
+    taz["check_emp_sum"] = compute_check_emp_sum(taz)
     taz["hh"] = taz["aprt_20"] + taz["student_dorms"] / 1.5
     taz["hh"] = taz["hh"] + taz["yeshiva_dorms_pop_sum"]
     taz.loc[taz["main_secto"] != "U_Orthodox", "pop"] = taz["pop"] + taz["yeshiva_dorms_pop_sum"]
